@@ -1,0 +1,98 @@
+
+services:
+  db:
+    image: mysql:8.0.42
+    container_name: locatech-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: Locatech
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      app-network:
+        aliases:
+          - db
+
+  mongodb:
+    image: mongo:6.0
+    container_name: locatech-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_DATABASE: locatech_mongo
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    volumes:
+      - mongo_data:/data/db
+      - ./docker-init:/docker-entrypoint-initdb.d
+    ports:
+      - "27017:27017"
+    networks:
+      app-network:
+        aliases:
+          - mongodb
+
+  backend:
+    build:
+      context: ./backend/backend
+      dockerfile: Dockerfile
+    container_name: locatech-backend
+    ports:
+      - "8080:8080"
+    env_file: ./backend/backend/.env
+    volumes:
+      - ./backend/upload:/upload
+    depends_on:
+      - db
+      - mongodb
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      # MySQL
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: Locatech
+      DB_USER: root
+      DB_PASSWORD: root
+      # MongoDB
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_DB: locatech_mongo
+      MONGO_USER: appuser
+      MONGO_PASSWORD: apppassword
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: locatech-frontend
+    volumes:
+      - ./frontend:/usr/src/app
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: locatech-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./upload:/usr/share/nginx/html/upload:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+
+volumes:
+  db_data:
+  mongo_data:
+
+networks:
+  app-network:
+    driver: bridge

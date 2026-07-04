@@ -1,0 +1,296 @@
+@use './variables';
+@use './_mixins.scss' as mixins;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: variables.$background-radial;
+}
+
+body {
+  font-family: variables.$font-family !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: variables.$txt-color;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body.modal-open {
+  overflow: hidden;
+  position: relative; // évite les sauts de page sur certaines UAs
+}
+
+.max-content {
+  position: relative;
+  max-width: 1080px;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px 0 80px;
+
+  @media (max-width: 1080px){
+    padding: 20px 20px 80px;
+  }
+}
+
+a, p, span {
+  font-size: variables.$font-txt-small;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: variables.$font-family-title !important;
+  letter-spacing: 0.03em;
+  font-weight: bold;
+}
+
+h1, h2 {
+  font-size: variables.$font-title-big;
+}
+
+h3 {
+  font-size: variables.$font-title;
+}
+
+.card-category{
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+
+  article{
+    @include mixins.modal-glow;
+    display: flex;
+    border-radius: 20px;
+    padding: 24px 16px;
+    gap: 16px;
+
+    h3 {
+      display: flex;
+      gap: 16px;
+      margin: 0;
+
+      img{
+        width: 40px;
+        height: 40px;
+        filter: drop-shadow(variables.$shadow);
+      }
+    }
+  }
+}
+
+
+.content-square {
+  position: relative;
+  padding-left: 86px;
+
+  .square {
+    width: 50px;
+    height: 50px;
+  }
+
+  .square1 {
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    background-color: variables.$button-color;
+    z-index: 1;
+  }
+
+  .square2 {
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    background-color: variables.$primary-color;
+    z-index: 0;
+  }
+
+  .title-section {
+    margin-bottom: 48px;
+
+    p, h2 {
+      margin: 10px 0 0;
+    }
+
+    p {
+      font-size: variables.$font-txt-big;
+    }
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;                       // top/right/bottom/left = 0
+  background: rgba(0, 0, 0, 0.3); // un voile sombre facultatif
+  backdrop-filter: blur(5px);     // <-- ici le flou
+  -webkit-backdrop-filter: blur(5px); // pour Safari
+  z-index: 1000;                  // au-dessus de tout
+}
+
+/* ta modal elle-même doit être au-dessus du backdrop */
+.modal {
+  position: fixed;           /* reste collé à la fenêtre */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);  /* flou sur tout ce qui est dessous */
+  display: flex;               /* pour centrer le contenu */
+  justify-content: center;     /* horizontal centering */
+  align-items: center;         /* vertical centering */
+  z-index: 1001;               /* au-dessus de tout */
+
+  /* fenêtre de la modal */
+  .modal-content {
+    position: relative;
+    border-radius: variables.$border-radius-medium;
+    padding: 2rem;
+    width: 100%;
+    height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    /* Exemple de mixin pour glow, si vous en avez un */
+    @include mixins.modal-glow-medium;
+    background-size: cover;
+  }
+
+  /* bouton fermer en haut à droite */
+  .modal-content .close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 100;
+  }
+}
+
+.modal-content {
+  padding: 48px 24px;
+  max-width: 1080px;
+  width: 100%;
+  height: 100%;
+}
+
+.color-alert {
+  color: variables.$alert-color
+}
+
+.color-info {
+  color: variables.$info-color
+}
+
+.color-error {
+  color: variables.$error-color
+}
+
+.color-success {
+  color: variables.$success-color
+}
+
+.button {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: variables.$button-color;
+  color: variables.$text-muted;
+  padding: 8px;
+  height: 2.5rem;
+  text-align: center;
+  border: none;
+  border-radius: variables.$border-radius-small;
+  cursor: pointer;
+  max-width: 200px;
+  width: 100%;
+  margin: auto;
+  filter: drop-shadow(variables.$shadow);
+  @include mixins.hover-fill-center(variables.$button-hover, .4s);
+
+  span {
+    font-size: variables.$font-txt-medium;
+    font-weight: 600;
+    @include mixins.text-fill-center(variables.$txt-color, #22004B, .8s);
+  }
+
+  &:hover {
+    filter: drop-shadow(variables.$shadow-high);
+
+    &::before {
+      transform: scaleX(1);
+    }
+    span {
+      background-size: 100% 100%, 100% 100%;
+    }
+  }
+}
+
+/* 1. Overlay de Material au‐dessus de la modal */
+.cdk-overlay-container {
+  z-index: 2000 !important;
+}
+
+/* 2. PanelClass “custom-datepicker” (fond principal + ombre) */
+.custom-datepicker {
+  /* On peut changer ce background en fonction de votre palette */
+  background-color: #021b3a !important; /* par exemple un bleu foncé */
+  color: #ffffff !important;             /* police blanche pour contraste */
+}
+
+/* Le calendrier lui‐même (la « grille ») */
+.custom-datepicker .mat-calendar {
+  background-color: #021b3a !important; /* même bleu foncé */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+}
+
+/* L’entête (mois + flèches) */
+.custom-datepicker .mat-calendar-header {
+  background-color: #8B002A !important; /* par exemple un rouge foncé */
+  color: #ffffff !important;
+}
+
+/* Le corps du calendrier (cases des jours) */
+.custom-datepicker .mat-calendar-body {
+  background-color: #021b3a !important; /* même que le panneau */
+  color: #ffffff !important;
+}
+
+/* Jours « normaux » */
+.custom-datepicker .mat-calendar-body-cell-content {
+  color: #ffffff; /* texte des jours en blanc */
+}
+
+/* Jour sélectionné */
+.custom-datepicker .mat-calendar-body-selected .mat-calendar-body-cell-content {
+  background-color: #4a90e2 !important; /* bleu clair ou votre couleur d’accent */
+  color: #ffffff !important;
+}
+
+/* Le « today » (aujourd’hui) si on veut le souligner */
+.custom-datepicker .mat-calendar-body-today:not(.mat-calendar-body-disabled) .mat-calendar-body-cell-content {
+  border: 1px solid #4a90e2 !important;
+}
+
+/* Jours indisponibles (dateClass="unavailable-day") :
+   on les barre + on les grise légèrement */
+.custom-datepicker .unavailable-day .mat-calendar-body-cell-content {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.4) !important; /* texte plus pâle */
+  background-color: rgba(255, 0, 0, 0.1) !important; /* très léger fond rouge */
+}
+
+/* Case « disabled » par défaut (mat-datepickerFilter) : on la maintient grisée */
+.custom-datepicker .mat-calendar-body-disabled .mat-calendar-body-cell-content {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Un dernier coup de pinceau : arrondir le popup */
+.custom-datepicker .mat-datepicker-content {
+  border-radius: 8px;
+}

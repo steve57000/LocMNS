@@ -1,0 +1,278 @@
+@use '../../../styles/variables' as variables;
+@use '../../../styles/_mixins.scss' as mixins;
+
+.max-content {
+  padding: 64px 0;
+
+  @media (max-width: 1080px){
+    padding: 0 20px;
+  }
+}
+
+.card-category-equipments {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+
+  .category-section {
+    background-image: url('/assets/images/svg/border-gradient.svg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-color: transparent;
+    border-radius: variables.$border-radius-medium;
+    padding: 1rem 1rem 40px 1rem;
+
+    h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .equipment-carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 350px;
+
+      .equipment-list {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 1rem 0;
+        /* masquer scrollbar si besoin */
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        -ms-overflow-style: none; /* IE/Edge */
+        scrollbar-width: none; /* Firefox */
+
+
+        .card {
+          position: relative;
+          min-width: 320px;
+          width: 320px;
+          height: 320px;
+          @include mixins.modal-glow-medium;
+          border-radius: variables.$border-radius-medium - 4px;
+          box-shadow: variables.$shadow;
+          overflow: hidden;
+
+          .card-background {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 182px;
+            background: url("/assets/images/backgrounds/cardMedia.svg") no-repeat;
+            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.6));
+
+            & img {
+              border-radius: variables.$border-radius-small;
+            }
+          }
+
+          .card-button, .card-button-info {
+            position: absolute;
+            bottom: 12px;
+            background: variables.$green-linear-revert;
+            color: variables.$txt-color;
+            font-weight: bold;
+            font-size: variables.$font-txt-small;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.35);
+            padding: 12px 14px;
+            border: none;
+            border-radius: variables.$border-radius-small - 2px;
+
+            &:hover {
+              filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.6));
+            }
+          }
+
+          .card-button {
+            right: 12px;
+          }
+
+          .card-button-info {
+            left: 12px;
+          }
+        }
+      }
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.1);
+      color: variables.$txt-color;
+      border: none;
+      font-size: 2rem;
+      font-weight: bold;
+      width: 2.5rem;
+      height: 100%;
+      cursor: pointer;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.prev {
+        left: -3.8rem;
+        border-radius: 50px 0 0 50px;
+        @include mixins.hover-fill(variables.$button-hover, right, .4s);
+      }
+
+      &.next {
+        right: -3.8rem;
+        border-radius: 0 50px 50px 0;
+        @include mixins.hover-fill(variables.$button-hover, left, .4s);
+      }
+
+      // Optional : on agrandit la flèche sans toucher au hover-fill
+      &:hover {
+        font-size: 3rem;
+      }
+    }
+  }
+}
+
+.modal-info {
+  max-height: 90lvh;
+  height: 100%;
+  overflow-y: auto;
+  justify-items: center;
+  color: variables.$txt-color;
+  padding: 24px 40px ;
+  scrollbar-color: #9747FF #22004B;
+
+  .ligne {
+    display: flex;
+    height: 8px;
+    filter: drop-shadow(variables.$shadow-high);
+    border-radius: 0 10px;
+  }
+
+  h2 {
+    color: variables.$accentuation-color;
+
+    .ligne {
+      width: 80%;
+      margin-top: 4px;
+      margin-bottom: 64px;
+      background: variables.$green-linear;
+    }
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 40px;
+    margin: 0 auto;
+
+    @media(max-width: 860px) {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-item {
+      .spec-name {
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+        font-size: variables.$font-title;
+        margin: 1rem 0 0.8rem;
+        color: variables.$txt-color;
+
+        .ligne {
+          width: 40px;
+          height: 4px;
+          margin-top: 2px;
+          background: variables.$green-linear-revert;
+        }
+      }
+
+      .spec-value {
+        color: variables.$txt-color;
+        font-size: variables.$font-txt-medium;
+      }
+    }
+  }
+}
+
+.close {
+  color: variables.$alert-color;
+  font-size: variables.$font-title-big;
+}
+
+.modal-image {
+  display: block;
+  margin: 0 auto 16px;
+  border-radius: 4px;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.date-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  .date-field,
+  .time-field {
+    width: 100%;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    input {
+      font-size: 1rem;
+    }
+  }
+}
+
+.reason-field {
+  margin-bottom: 16px;
+
+  .reason-textarea {
+    width: 100%;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+      max-height: 120px;
+    }
+  }
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  background-color: #4a90e2;
+  color: #fff;
+  font-size: 1rem;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 8px;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #357ab8;
+  }
+
+  &:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+}

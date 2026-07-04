@@ -1,0 +1,72 @@
+<header class="app-header">
+  <div class="max-content">
+    <!-- Zone supérieure : logo, navigation et liens d'authentification -->
+    <div class="header-top">
+      <div class="logo">
+        <img ngSrc="assets/images/logos/logo.svg" width="180" height="41" alt="Logo">
+      </div>
+      <nav class="nav-center">
+        <ul>
+          <li>
+            <a routerLink="/accueil" routerLinkActive="page-active">Accueil<span></span></a>
+          </li>
+
+          @if (isLoggedIn) {
+
+              @for (item of navItems; track $index) {
+                <li>
+                  <a [routerLink]="item.route" routerLinkActive="page-active">{{ item.label }}<span></span></a>
+                </li>
+              }
+              @empty {
+                Aucun lien disponible
+              }
+          }
+        </ul>
+      </nav>
+
+      <div class="auth-link">
+        @if (!isLoggedIn) {
+          <a routerLink="/connexion">Connexion / Inscription</a>
+        } @else {
+          <a (click)="logout()">Déconnexion</a>
+        }
+      </div>
+    </div>
+
+    <!-- Zone centrale avec titre et texte descriptif -->
+    <div class="header-content">
+      <h1 class="title">
+        @if (isLoggedIn) {
+          Bienvenue <br/>
+          {{ firstName }}
+        }
+        @else {
+          Gérez votre matériel <br />
+          en toute simplicité !
+        }
+      </h1>
+      <p class="subtitle">
+        Accédez en un clic à votre équipement, effectuez vos réservations <br />
+        et suivez vos emprunts en temps réel.
+      </p>
+    </div>
+
+    <!-- Zone inférieure à droite avec trois carrés superposés -->
+    <div class="header-bottom">
+      <div class="overlap-squares">
+        <div class="square square1">
+          @if (isLoggedIn) {
+            <img ngSrc="assets/images/pp.jpg" alt="Profil" height="65" width="65"/>
+            <div class="role">
+              <span>{{ fullName }}</span>
+              <span>{{ roleLabel }}</span>
+            </div>
+          }
+        </div>
+        <div class="square square2"></div>
+        <div class="square square3"></div>
+      </div>
+    </div>
+  </div>
+</header>

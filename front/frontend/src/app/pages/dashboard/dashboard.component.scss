@@ -1,0 +1,105 @@
+@use '../../../styles/variables';
+@use '../../../styles/_mixins.scss' as mixins;
+
+.dashboard {
+  padding: 64px 0;
+}
+
+.card-category {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+  gap: 24px;
+
+  article {
+    position: relative;
+    @include mixins.modal-glow-medium;
+    width: 520px;
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 4px;
+
+    h3 {
+      @include mixins.modal-glow-slim;
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 50px;
+      padding: 0 16px;
+      border-radius: variables.$border-radius-medium;
+      filter: drop-shadow(variables.$shadow);
+      margin-bottom: 8px;
+
+      app-icon {
+        position: absolute;
+        left: 16px;
+        top: 6px;
+        filter: drop-shadow(variables.$shadow);
+      }
+    }
+
+    p {
+      margin: 5px;
+
+      span {
+        margin: 8px;
+        font-weight: bold;
+        font-size: variables.$font-txt-medium;
+        position: relative; // nécessaire pour ::after
+
+        &.clickable {
+          cursor: pointer;
+          text-decoration: underline;
+          color: variables.$accentuation-color;
+          transition: opacity .2s;
+
+          &::before {
+            content: '';
+            position: absolute;
+            top: -8px; bottom: -8px;
+            left: -12px; right: -12px;
+          }
+
+          &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;            // diamètre du cercle
+            height: 30px;
+            margin: -15px 0 0 -15px; // centre le cercle
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity .2s;
+            pointer-events: none;   // ne bloque pas le clic
+          }
+
+          &:hover {
+            opacity: 1;
+            filter: drop-shadow(2px 2px rgba(151, 71, 255, 0.61));
+            &::after {
+              opacity: 1;
+            }
+          }
+        }
+
+        &.disabled {
+          cursor: default;
+          text-decoration: none;
+          opacity: 0.5;
+          pointer-events: none;
+        }
+      }
+    }
+
+    button.button {
+      margin-top: auto;
+      align-self: center;
+    }
+  }
+}

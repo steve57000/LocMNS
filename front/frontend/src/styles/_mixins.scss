@@ -1,0 +1,134 @@
+@use './variables';
+
+@mixin modal-glow {
+  background: url("/assets/images/backgrounds/background-glow-radial.png") no-repeat;
+  background-size: cover;
+}
+
+@mixin modal-glow-small {
+  background: url("/assets/images/backgrounds/background-glow-radial-small.png") no-repeat;
+  background-size: cover;
+}
+
+@mixin modal-glow-medium {
+  background: url("/assets/images/backgrounds/background-glow-radial-medium.png") no-repeat;
+}
+
+@mixin modal-glow-slim {
+  background: url("/assets/images/backgrounds/background-glow-radial-slim.png") no-repeat;
+}
+
+@mixin modal-glow-extra-slim {
+  background: url("/assets/images/backgrounds/background-glow-radial-extra-slim.png") no-repeat;
+  background-size: cover;
+}
+
+/// @param $bg-color   La couleur de fond au hover
+/// @param $origin     "left" ou "right" (sens du remplissage)
+/// @param $duration   Durée de la transition
+@mixin hover-fill($bg-color, $origin: left, $duration: .4s) {
+  overflow: hidden;
+  transition: transform $duration;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    // on positionne à gauche ou à droite selon $origin
+    #{"#{$origin}"}: 0;
+    width: 100%;
+    background: $bg-color;
+    transform: scaleX(0);
+    transform-origin: $origin center;
+    transition: all $duration ease-in-out;
+    z-index: -1;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+/// @param $bg-color La couleur de fond au hover
+/// @param $duration Durée de la transition
+@mixin hover-fill-center($bg-color, $duration: .4s) {
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0; right: 0;
+    background: $bg-color;
+    transform: scaleX(0);
+    transform-origin: center center;
+    transition: transform $duration ease-in-out;
+    z-index: -1;
+  }
+}
+
+
+@mixin hover-vertical-fill($bg-color, $origin: bottom, $duration: .4s) {
+
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    // on colle en haut ou en bas selon $origin
+    top: if($origin == bottom, auto, 0);
+    bottom: if($origin == bottom, 0, auto);
+    background: $bg-color;
+    transform: scaleY(0);
+    transform-origin: center $origin;
+    transition: transform $duration ease-in-out;
+    z-index: -1;
+  }
+}
+
+/// Pour le texte “remplissable” du centre vers les bords
+/// @param $base-color Couleur initiale (au repos)
+/// @param $fill-color Couleur de remplissage (au hover)
+/// @param $duration   Durée de la transition
+@mixin text-fill-center($base-color, $fill-color, $duration: .4s) {
+  display: inline-block;
+  color: transparent;
+  background-image:
+    linear-gradient(to right, $fill-color 0%, $fill-color 100%),
+    linear-gradient(to right, $base-color 0%, $base-color 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center;
+  background-size: 0 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size $duration ease-in-out, font-weight .20s ease-in-out;
+}
+
+/// @param $base-color    Couleur de texte au repos
+/// @param $fill-gradient Gradient (radial ou linéaire) à appliquer au remplissage
+/// @param $duration      Durée de l’animation
+@mixin text-fill-center-with-gradient(
+  $base-color,
+  $fill-gradient,
+  $duration: .4s
+) {
+  display: inline-block;
+  color: transparent;
+
+  // Premier layer = gradient de remplissage, second layer = couleur de base
+  background-image:
+    #{$fill-gradient},
+    linear-gradient(to right, $base-color 0%, $base-color 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center;
+  // Utiliser % pour éviter les artefacts de sous-pixel
+  background-size: 0 100%, 100% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: background-size $duration ease-in-out;
+  backface-visibility: hidden; // améliore le rendu
+}

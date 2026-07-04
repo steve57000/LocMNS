@@ -1,0 +1,31 @@
+# Ignore le dossier backend car il sera dans un autre repo
+backend/
+
+# Node.js / Angular (frontend)
+node_modules/
+dist/
+tmp/
+out-tsc/
+bazel-out/
+npm-debug.log
+yarn-error.log
+.angular/cache/
+connect.lock
+coverage/
+libpeerconnection.log
+testem.log
+typings/
+.sass-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

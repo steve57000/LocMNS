@@ -1,0 +1,19 @@
+#version: '3.8'
+#
+#services:
+#  backend:
+#    # on ne rebuild pas l’image, on monte juste le code
+#    volumes:
+#      - ./backend/backend:/app
+#      - ~/.m2/repository:/root/.m2/repository   # cache Maven
+#    working_dir: /app
+#    # démarre Spring Boot en mode "watch"
+#    command: mvn spring-boot:run -Dspring-boot.run.profiles=docker
+#
+#  frontend:
+#    volumes:
+#      - ./frontend:/usr/src/app
+#      - /usr/src/app/node_modules               # pour ne pas écraser node_modules
+#    working_dir: /usr/src/app
+#    # ng serve avec polling (déjà défini dans ton package.json)
+#    command: npm start

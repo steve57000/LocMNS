@@ -1,0 +1,45 @@
+$primary-color: #E20044;
+$secondary-color: #9747FF;
+
+$txt-color: #D9D9D9;
+// Couleur pour du texte secondaire / moins mis en avant
+$text-muted: #6c757d;
+
+$accentuation-color: #B9FD02;
+
+$success-color: #1DB954;
+$alert-color: #FF5800;
+$error-color: #cd0101;
+$info-color: #0073ff;
+
+$background-radial: radial-gradient(circle, #010203, #22004B);
+$background-linear-opacity-high: linear-gradient(rgba(1, 2, 3, 0.9), rgba(34, 0, 75, 0.9));
+$background-linear-opacity-medium: linear-gradient(rgba(1, 2, 3, 0.7), rgba(34, 0, 75, 0.7));
+
+$input-background:    #1F1F1F;
+$border-color:       #444444;
+
+$font-txt-small : 0.75em;
+$font-txt-medium : 1em;
+$font-txt-big : 1.25em;
+
+$font-title-big : 2em;
+$font-title-medium : 1.5em;
+$font-title : 1.25em;
+
+$border-radius-small : 8px;
+$border-radius-medium : 16px;
+$border-radius-high : 32px;
+
+$green-linear: linear-gradient(90deg, #B9FD02, #496400);
+$green-linear-revert: linear-gradient(90deg, #496400, #B9FD02);
+
+$button-hover: radial-gradient(circle at right, #9747FF, #AA1242);
+$button-color: #8B002A;
+
+$shadow : 0 3px 6px rgba(0,0,0,0.25);
+$shadow-high : 3px 6px 10px rgba(0,0,0,0.75);
+$shadow-txt: 2px 2px rgba(0, 0, 0, 0.4);
+
+$font-family: 'Lato', sans-serif;
+$font-family-title: 'Montserrat', sans-serif;

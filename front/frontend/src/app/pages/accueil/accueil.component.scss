@@ -1,0 +1,21 @@
+@use '../../../styles/_mixins.scss' as mixins;
+
+.max-content {
+  padding: 64px 0;
+
+  .card-category {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+
+    article{
+      @include mixins.modal-glow;
+      width: 340px;
+      height: 232px;
+      flex-direction: column;
+
+      h3 {
+        flex-direction: column;
+        width: 210px;
+      }
+    }
+  }
+}

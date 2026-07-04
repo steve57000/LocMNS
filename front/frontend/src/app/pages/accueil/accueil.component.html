@@ -1,0 +1,23 @@
+<section class="max-content">
+  <div class="content-square">
+    <span class="square square1"></span>
+    <span class="square square2"></span>
+    <div class="title-section">
+      <p>Conçue pour répondre à tous vos besoins</p>
+      <h2>Découvrez notre gamme d'équipements en location</h2>
+    </div>
+  </div>
+
+  <div class="card-category">
+    @for ( cate of categories; track $index ) {
+    <article>
+      <h3>
+        <img ngSrc="http://localhost/icons/{{cate.uriIcon}}" alt="{{cate.name}}" width="64" height="64"/>
+        {{ cate.name }}
+      </h3>
+      <p>{{ cate.description }}</p>
+    </article>
+    }
+  </div>
+
+</section>

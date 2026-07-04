@@ -1,0 +1,191 @@
+<section class="max-content">
+  <div class="card-category-equipments">
+    <app-equipment-filter (filter)="onFilter($event)"></app-equipment-filter>
+    <article class="category-section" *ngFor="let cat of grouped; trackBy: trackByIndex">
+      <h3>
+        <img
+          [src]="cat.categoryIconUri"
+          [alt]="cat.name + ' icon'"
+          width="40"
+          height="40"
+        />
+        {{ cat.name }}
+      </h3>
+
+      <div class="equipment-carousel">
+        <button class="carousel-btn prev" (click)="scrollLeft(list)">‹</button>
+        <div class="equipment-list" #list>
+          <article class="card" *ngFor="let eq of cat.equipments; trackBy: trackByIndex">
+            <div class="card-background">
+              <img
+                [ngSrc]="eq.imageUri"
+                [alt]="eq.name"
+                width="160"
+                height="152"
+              />
+            </div>
+            <div class="card-title">{{ eq.name }}</div>
+            <div class="card-description">{{ eq.description }}</div>
+            <button class="card-button-info" (click)="openInfo(eq)">Infos</button>
+            <button class="card-button" (click)="openModal(eq)">Louer</button>
+          </article>
+        </div>
+        <button class="carousel-btn next" (click)="scrollRight(list)">›</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="modal-backdrop" *ngIf="modalOpen || modalInfoOpen" (click)="closeAll()"></div>
+
+<!-- Modal Info -->
+<div
+  class="modal"
+  *ngIf="modalInfoOpen"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="infoTitle"
+  (keydown.escape)="closeInfo()"
+  tabindex="-1"
+>
+  <div class="modal-content modal-info">
+    <button class="close" aria-label="Fermer" (click)="closeInfo()">×</button>
+    <h2>{{ selectedEquipment?.name }}<span class="ligne"></span></h2>
+    <dl>
+      <div *ngFor="let spec of selectedModelSpecs" class="spec-item">
+        <dt class="spec-name">{{ spec.name }}<span class="ligne"></span></dt>
+        <dd class="spec-value">- {{ spec.value }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<!-- Modal Louer -->
+<div
+  #modalWrapper
+  class="modal"
+  *ngIf="modalOpen"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  (keydown.escape)="closeModal()"
+  tabindex="-1"
+>
+  <div class="modal-content">
+
+    <button
+      type="button"
+      class="close"
+      aria-label="Fermer"
+      (click)="closeModal()"
+    >
+      ×
+    </button>
+
+    <div *ngIf="selectedEquipment">
+      <img
+        [ngSrc]="selectedEquipment.imageUri"
+        [alt]="selectedEquipment.name"
+        class="modal-image"
+        width="300"
+        height="200"
+      />
+      <p>{{ selectedEquipment.description }}</p>
+    </div>
+
+    <!-- ====== Sélection date/heure de début ====== -->
+    <div class="date-range">
+      <mat-form-field appearance="outline" class="date-field">
+        <mat-label>Quel jour ?</mat-label>
+        <input
+          matInput
+          [matDatepicker]="pickerDebut"
+          placeholder="Sélectionner une date"
+          [(ngModel)]="selectedRange.dateStart"
+          [min]="minDate"
+          [matDatepickerFilter]="dateFilter"
+        />
+        <!-- on ajoute panelClass="custom-datepicker" -->
+        <mat-datepicker-toggle matSuffix [for]="pickerDebut"></mat-datepicker-toggle>
+        <mat-datepicker
+          #pickerDebut
+          panelClass="custom-datepicker"
+          [dateClass]="dateClass"
+        >
+        </mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="time-field">
+        <mat-label>Heure début</mat-label>
+        <input
+          matInput
+          type="time"
+          [(ngModel)]="selectedRange.timeStart"
+          [min]="minTimeStart"
+          [max]="maxTimeStart"
+        />
+      </mat-form-field>
+    </div>
+
+    <!-- Sélection date/heure de fin -->
+    <div class="date-range">
+      <mat-form-field appearance="outline" class="date-field">
+        <mat-label>Au plus tard</mat-label>
+        <input
+          matInput
+          [matDatepicker]="pickerFin"
+          placeholder="Sélectionner une date"
+          [(ngModel)]="selectedRange.dateEnd"
+          [min]="minDate"
+          [matDatepickerFilter]="dateFilter"
+        />
+        <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+        <!-- on ajoute panelClass="custom-datepicker" -->
+        <mat-datepicker
+          #pickerFin
+          panelClass="custom-datepicker"
+          [dateClass]="dateClass"
+        >
+        </mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="time-field">
+        <mat-label>Heure fin</mat-label>
+        <input
+          matInput
+          type="time"
+          [(ngModel)]="selectedRange.timeEnd"
+          [min]="minTimeEnd"
+          [max]="maxTimeEnd"
+        />
+      </mat-form-field>
+    </div>
+
+    <!-- ====== Motif de la demande ====== -->
+    <div class="reason-field">
+      <mat-form-field appearance="outline" class="reason-textarea">
+        <mat-label>Motif de la demande</mat-label>
+        <textarea
+          matInput
+          [(ngModel)]="selectedRange.reason"
+          placeholder="Ex. : Besoin d’emprunt pour réparation"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <!-- ====== Bouton Envoyer la demande ====== -->
+    <button
+      class="submit-button"
+      (click)="submitRequest()"
+      [disabled]="
+        !selectedRange.dateStart ||
+        !selectedRange.timeStart ||
+        !selectedRange.dateEnd   ||
+        !selectedRange.timeEnd
+      "
+    >
+      Envoyer ma demande
+    </button>
+  </div>
+</div>

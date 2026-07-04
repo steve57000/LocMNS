@@ -1,0 +1,177 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="content-modal-border">
+    <div class="modal-container max-content" (click)="$event.stopPropagation()">
+
+      <!-- HEADER -->
+      <header class="modal-header">
+        <h2>{{ title }}</h2>
+        <button class="close-btn" (click)="onClose()">×</button>
+      </header>
+
+      <!-- BODY -->
+      <section class="modal-body">
+
+        <!-- DETAIL NOTIFICATION -->
+        <div *ngIf="showDetail" class="notification-detail">
+          <h3>Détails de la notification</h3>
+          <ul>
+            <li><strong>ID :</strong> {{ selectedNotification?.loanId }}</li>
+            <li><strong>Message :</strong> {{ selectedNotification?.message }}</li>
+            <li><strong>Type :</strong> {{ selectedNotification?.type }}</li>
+            <li><strong>Statut :</strong> {{ selectedNotification?.status }}</li>
+            <li><strong>Emprunteur :</strong> {{ getBorrower(selectedNotification!) }}</li>
+            <li><strong>Gestionnaires :</strong> {{ getManagers(selectedNotification!) || '—' }}</li>
+            <li><strong>Équipement :</strong> {{ selectedNotification?.equipmentLabel || '—' }}</li>
+            <li><strong>Date :</strong> {{ toDate(selectedNotification!.notificationDate) | date:'dd/MM/yyyy HH:mm' }}</li>
+          </ul>
+          <div class="actions">
+            <button *ngIf="selectedNotification?.status !== 'LU'" (click)="onMarkRead(selectedNotification!)">
+              Marquer comme lu
+            </button>
+            <ng-container *ngIf="selectedNotification?.type === 'ACTION' && selectedNotification?.loanStatus === 'PENDING' ">
+              <button (click)="onAccept(selectedNotification!)">Accepter</button>
+              <button (click)="onReject(selectedNotification!)">Refuser</button>
+            </ng-container>
+            <button (click)="showDetail = false">Retour</button>
+          </div>
+        </div>
+
+        <!-- LISTE DES NOTIFICATIONS -->
+        <ng-container *ngIf="!showDetail">
+
+          <!-- 1) FILTRES -->
+          <div class="filters" *ngIf="showFilters">
+            <input
+              type="text" placeholder="Rechercher…"
+              [(ngModel)]="filterText" (input)="applyFilter()"
+            />
+            <select [(ngModel)]="filterType" (change)="applyFilter()">
+              <option value="">Tous types</option>
+              <option *ngFor="let t of notificationTypes" [value]="t">{{ t }}</option>
+            </select>
+            <select [(ngModel)]="filterStatus" (change)="applyFilter()">
+              <option value="">Tous statuts</option>
+              <option *ngFor="let s of notificationStatuses" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+
+          <!-- 2) CHOIX DE LA TAILLE DE PAGE -->
+          <div class="page-size-control"
+               *ngIf="!hasFilters() && totalPages > 1"
+          >
+            <label>
+              Éléments / page:
+              <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange($event)">
+                <option *ngFor="let opt of pageSizeOptions" [value]="opt">{{ opt }}</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- 3) TABLEAU -->
+          <table class="mat-like-table">
+            <thead>
+            <tr>
+              <th class="sortable" (click)="sortBy('notificationDate')">
+                Date
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'notificationDate'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('message')">
+                Message
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'message'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('type')">
+                Type
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'type'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('status')">
+                Statut
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'status'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('borrower')">
+                Emprunteur
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'borrower'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('managers')">
+                Gestionnaires
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'managers'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+              <th class="sortable" (click)="sortBy('equipmentLabel')">
+                Équipement
+                <span
+                  class="sort-indicator"
+                  *ngIf="sort.field === 'equipmentLabel'"
+                  [ngClass]="sort.dir === 1 ? 'asc' : 'desc'"
+                ></span>
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let n of displayedNotifications" (click)="openDetail(n)">
+              <td>{{ toDate(n.notificationDate) | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ n.message }}</td>
+              <td>{{ n.type }}</td>
+              <td>{{ n.status }}</td>
+              <td>{{ getBorrower(n) }}</td>
+              <td>{{ getManagers(n) || '—' }}</td>
+              <td>{{ n.equipmentLabel || '—' }}</td>
+            </tr>
+            </tbody>
+          </table>
+
+          <!-- 4) PAGINATION -->
+          <div class="pagination" *ngIf="!hasFilters() && totalPages > 1">
+            <button class="chevron" (click)="firstPage()" [disabled]="currentPage === 0">««</button>
+            <button class="chevron" (click)="prevPage()"  [disabled]="currentPage === 0">←</button>
+
+            <ng-container *ngFor="let p of pagesToShow()">
+              <span *ngIf="p === '...'" class="ellipsis">…</span>
+              <button
+                *ngIf="p !== '...'"
+                class="page-number"
+                [class.active]="p === currentPage"
+                (click)="goToPage(p)"
+              >
+                {{ p + 1 }}
+              </button>
+            </ng-container>
+
+            <button class="chevron" (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">→</button>
+            <button class="chevron" (click)="lastPage()" [disabled]="currentPage + 1 >= totalPages">»»</button>
+          </div>
+
+        </ng-container>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="modal-footer">
+        <button class="button" (click)="onClose()">
+          <span>Fermer</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+</div>

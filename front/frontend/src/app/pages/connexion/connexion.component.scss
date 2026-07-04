@@ -1,0 +1,253 @@
+@use 'sass:color';
+
+@use '../../../styles/variables';
+@use '../../../styles/mixins' as mixins;
+
+/* Conteneur principal de la page */
+.full-page {
+  background: variables.$background-radial;
+  width: 100lvw;
+  height: 100lvh;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* On ajoute un effet de flou lorsque l'overlay est affiché */
+  &.blur-bg {
+    filter: blur(5px);
+    transition: filter 0.3s ease-in-out;
+  }
+
+  section {
+    position: relative;
+    width: 585px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto;
+
+    #accueil-link {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: none;
+      border: none;
+
+    }
+
+    h2 {
+      margin-bottom: 0;
+    }
+
+    p {
+      text-align: center;
+      width: 359px;
+      font-size: variables.$font-txt-medium;
+      color: rgba(217, 217, 217, 0.80);
+    }
+
+    #tick {
+      display: block;
+      background: url("/assets/images/icons/Tick.svg");
+      width: 106px;
+      height: 100px;
+      background-size: cover;
+    }
+
+    .ligne {
+      width: 285px;
+      height: 1px;
+      background-color: rgba(217, 217, 217, 0.50);
+      margin: 40px 0;
+    }
+
+    button {
+      position: relative;
+      height: 42px;
+      padding: 11px 58px;
+      border-radius: variables.$border-radius-small;
+      background: transparent;
+      border: none;
+      color: variables.$txt-color;
+      overflow: hidden;
+      z-index: 0;
+      cursor: pointer;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: variables.$button-hover;
+        transform: scale(0);
+        transform-origin: center;
+        transition: transform 0.4s ease-in-out;
+        z-index: -1;
+      }
+
+      &:hover::before {
+        transform: scale(1);
+        filter: drop-shadow(variables.$shadow-high);
+      }
+
+      > * {
+        position: relative;
+        z-index: 1;
+      }
+    }
+  }
+}
+
+/* Styles de l'overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Conteneur de la modal */
+.modal-login {
+  @include mixins.modal-glow;
+  border: none;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  min-width: 375px;
+  max-width: 752px;
+  width: 100%;
+  height: 100%;
+  border-radius: variables.$border-radius-high;
+
+  h2, p, button {
+    color: variables.$txt-color;
+    text-align: center;
+    margin: 0;
+  }
+
+  p {
+    width: 334px;
+    font-size: variables.$font-txt-medium;
+  }
+
+  /* Modal centrée */
+  &.modal-center {
+    transform: translateY(0);
+    min-height: 80vh;
+    max-height: 829px;
+    height: 100%;
+  }
+
+  /* Modal en bas de page pour la connexion, débordant un peu vers le bas */
+  &.modal-bottom {
+    position: absolute;
+    bottom: 150px;
+    transform: translateY(35%);
+    height: 510px;
+    background-position-y: 20%;
+
+    .modal-content {
+      gap: 24px;
+    }
+
+    form {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+}
+
+/* Contenu interne de la modal */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  padding: 40px;
+
+  form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+
+    .contentRadio {
+      width: 100%;
+      text-align: center;
+      margin: 64px 0;
+    }
+    .form-group:not(.contentRadio) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group{
+      label {
+        font-size: variables.$font-txt-medium;
+        margin-bottom: 4px;
+        color: variables.$txt-color; // ou une couleur adaptée selon tes variables
+
+        a {
+          font-size: variables.$font-txt-medium;
+          color: variables.$alert-color;
+        }
+      }
+    }
+
+    .input-field {
+      width: 298px;
+      padding: 10px 15px;
+      border: 1px solid #ccc; // Remplace par ta variable si définie
+      border-radius: 30px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease;
+
+      &:focus {
+        border-color: variables.$primary-color; // Assure-toi d'avoir défini cette variable
+      }
+    }
+
+    .forgot-password {
+      margin-bottom: 36px;
+    }
+    .submit-btn {
+      width: 280px;
+      height: 56px;
+      border: none;
+      border-radius: variables.$border-radius-small;
+      background: variables.$green-linear; // Ta couleur principale ou une variable définie
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+
+      &:hover {
+        filter: drop-shadow(variables.$shadow-high);
+      }
+    }
+  }
+}
+
+/* Bouton pour fermer la modal */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}

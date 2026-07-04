@@ -1,0 +1,108 @@
+<div class="dashboard max-content">
+  <div class="content-square">
+    <span class="square square1"></span>
+    <span class="square square2"></span>
+    <div class="title-section">
+      <h2>Votre Espace de Gestion</h2>
+    </div>
+  </div>
+
+  <div class="card-category">
+    <article *ngFor="let c of cards" class="card">
+      <h3 (click)="openAlertsModal()">
+        <app-icon
+          [filename]="c.icon"
+          [size]="40"
+          [alt]="c.label + ' icon'">
+        </app-icon>
+        {{ c.label }}
+      </h3>
+
+      <ng-container *ngIf="c.type === 'alerts'">
+        <p>
+          Demandes d'emprunt :
+          <span
+            class="color-success"
+            [class.clickable]="newLoanRequests > 0"
+            [class.disabled]="newLoanRequests === 0"
+            (click)="newLoanRequests > 0 && onLoanRequestsClick($event)"
+          >
+            {{ newLoanRequests }}
+          </span>
+        </p>
+        <p>
+          {{ newOverdueReturns <= 1 ? 'Retour' : 'Retours' }} en retard :
+          <span
+            class="color-error"
+            [class.clickable]="newOverdueReturns > 0"
+            [class.disabled]="newOverdueReturns === 0"
+            (click)="newOverdueReturns > 0 && onOverdueReturnsClick($event)"
+          >
+            {{ newOverdueReturns }}
+          </span>
+        </p>
+        <p>
+          {{ newExtensionRequests <= 1 ? 'Demande' : 'Demandes' }} de prolongation :
+          <span
+            class="color-alert"
+            [class.clickable]="newExtensionRequests > 0"
+            [class.disabled]="newExtensionRequests === 0"
+            (click)="newExtensionRequests > 0 && onExtensionRequestsClick($event)"
+          >
+            {{ newExtensionRequests }}
+          </span>
+        </p>
+        <p>
+          {{ newEquipmentIssues <= 1 ? 'Signalement' : 'Signalements' }} de panne :
+          <span
+            class="color-error"
+            [class.clickable]="newEquipmentIssues > 0"
+            [class.disabled]="newEquipmentIssues === 0"
+            (click)="newEquipmentIssues > 0 && onEquipmentIssuesClick($event)"
+          >
+            {{ newEquipmentIssues }}
+          </span>
+        </p>
+        <p>
+          Notifications d'information :
+          <span
+            class="color-info"
+            [class.clickable]="newInfoNotifications > 0"
+            [class.disabled]="newInfoNotifications === 0"
+            (click)="newInfoNotifications > 0 && onInfoNotificationsClick($event)"
+          >
+            {{ newInfoNotifications }}
+          </span>
+        </p>
+        <p>
+          {{ newAlertNotifications <= 1 ? 'Alerte' : 'Alertes' }} :
+          <span
+            class="color-alert"
+            [class.clickable]="newAlertNotifications > 0"
+            [class.disabled]="newAlertNotifications === 0"
+            (click)="newAlertNotifications > 0 && onAlertNotificationsClick($event)"
+          >
+            {{ newAlertNotifications }}
+          </span>
+        </p>
+
+        <button class="button" (click)="onViewAllClick($event)">
+          <span>Voir alertes & notifications</span>
+        </button>
+      </ng-container>
+
+      <!-- Texte par défaut pour les autres cartes -->
+      <p *ngIf="c.defaultText">{{ c.defaultText }}</p>
+    </article>
+  </div>
+</div>
+
+<!-- Modal d'affichage détaillé -->
+<app-notification-detail-modal
+  *ngIf="showAlerts"
+  [title]="modalTitle"
+  [showFilters]="modalShowFilters"
+  [filter]="modalFilter"
+  [global]="modalGlobal"
+  (close)="closeModal()">
+</app-notification-detail-modal>
